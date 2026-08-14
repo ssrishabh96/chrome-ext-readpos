@@ -1,0 +1,116 @@
+/* ReadPos — Content Script Styles */
+
+/* Reading progress bar */
+#readpos-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+#readpos-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7);
+  border-radius: 0 2px 2px 0;
+  transition: width 0.15s ease-out;
+}
+
+/* Resume banner */
+#readpos-resume-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483646;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#readpos-resume-banner.readpos-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.readpos-resume-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #1e1b2e;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  max-width: 360px;
+}
+
+.readpos-resume-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.readpos-resume-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.readpos-resume-text strong {
+  color: #f0eef6;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.readpos-resume-text span {
+  color: #9b95b0;
+  font-size: 12px;
+}
+
+.readpos-resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.readpos-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.readpos-btn-primary {
+  padding: 7px 16px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+}
+
+.readpos-btn-primary:hover {
+  background: linear-gradient(135deg, #7c7ef7, #9d6ffd);
+  transform: translateY(-1px);
+}
+
+.readpos-btn-secondary {
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #9b95b0;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.readpos-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #f0eef6;
+}
